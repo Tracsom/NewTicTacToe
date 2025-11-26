@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "newtictactoe"
+version = "0.1.0"
+description = "A modular, event-driven Tic-Tac-Toe engine with CLI and GUI frontends."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+    { name = "Jonathan", email = "bluemonkeytall@gmail.com" }
+]
+
+dependencies = [
+    "aiohttp>=3.9",
+    "aiosqlite>=0.19",
+    "pydantic>=2.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "mypy>=1.0",
+    "black>=24.0",
+    "ruff>=0.5"
+]
+
+[project-scripts]
+newtictactoe = "newtictactoe.main:main"
+newtictactoe-cli = "newtictactoe.ui.cli:run_cli"
+newtictactoe-gui = "newtictactoe.ui.gui:run_gui"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.black]
+line-length = 88
+
+[tool.ruff]
+line-length = 88
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
